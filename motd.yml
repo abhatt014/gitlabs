@@ -1,5 +1,3 @@
-# Task: Create dynamic motd file on manage node (/etc/motd) with below content
-
 ---
 - name: create motd file
   hosts: all
@@ -10,3 +8,4 @@
       template:
         src: templates/motd.j2
         dest: /etc/motd        
+#sample comment        
