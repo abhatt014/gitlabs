@@ -1,6 +1,3 @@
-# Task: Create a playbook to install multiple packages using loop
-# Task: Create a playbook that copies a config file and restarts a service using a handler.
-# Task: Add a when condition to a task based on a fact.
 ---
 - name: demo on vars
   hosts: all
