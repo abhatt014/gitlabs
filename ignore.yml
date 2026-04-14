@@ -1,0 +1,12 @@
+---
+- name: delete a file on all nodes
+  hosts: all
+  gather_facts: false
+  ignore_errors: true
+  tasks:
+    - name: delete a file
+      shell: rm /home/automate/testing
+
+    - name: print some message
+      debug:
+        msg: "File deleted successfully"

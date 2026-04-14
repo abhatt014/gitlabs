@@ -1,0 +1,29 @@
+# Task: Create a playbook to install multiple packages using loop
+# Task: Create a playbook that copies a config file and restarts a service using a handler.
+# Task: Add a when condition to a task based on a fact.
+---
+- name: demo on vars
+  hosts: all
+  vars:
+    config_src: html/index.html
+    config_dest: /var/www/html/index.html
+  tasks:
+    - name: install rpms
+      package:
+        name: "{{ item }}"
+        state: latest 
+      loop: 
+        - nano
+        - bc
+        - telnet
+    - name: copy config file
+      ansible.builtin.copy:
+        src: "{{ config_src }}"
+        dest: "{{ config_dest }}"
+      notify: restart service
+      when: ansible_os_family == "RedHat"    
+  handlers:
+    - name: restart service
+      ansible.builtin.service:
+        name: httpd
+        state: restarted    

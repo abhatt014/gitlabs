@@ -1,0 +1,17 @@
+---
+- name: install chronyd
+  hosts: all
+  gather_facts: false
+  vars:
+    pkgs: chrony  
+  tasks:
+    - name: install chronyd
+      package:
+        name: "{{ pkgs }}"
+        state: latest
+
+    - name: start and enable chronyd
+      service:
+        name: chronyd
+        state: started
+        enabled: true    

@@ -1,0 +1,60 @@
+---
+- name: configure web server on all noded
+  hosts: all,!mn1
+  vars_files:
+    - vars/webserver_vars.yml
+  tasks:
+    - name: dnf install {{ pkg_name }} 
+      package:
+        name: apache2
+        state: "{{ pkg_state }}"
+      when: ansible_os_family == "Debian"  
+
+    - name: dnf install {{ pkg_name }} 
+      package:
+        name: "{{ pkg_name }}"
+        state: "{{ pkg_state }}"
+      when: ansible_os_family == "RedHat"  
+
+    - name: systemctl enable --now httpd
+      ansible.builtin.service:
+        name: "{{ web_svc_name }}"
+        state: "{{ web_svc_state }}"
+        enabled: "{{ web_svc_enabled }}"
+      when: ansible_os_family == "RedHat"  
+    
+    - name: systemctl enable --now apache2
+      ansible.builtin.service:
+        name: apache2
+        state: "{{ web_svc_state }}"
+        enabled: "{{ web_svc_enabled }}"
+      when: ansible_os_family == "Debian"
+
+    - name: systemctl enable --now firewalld
+      ansible.builtin.service:
+        name: "{{ firewalld_svc_name }}"
+        state: "{{ firewalld_svc_state }}"
+        enabled: "{{ firewalld_svc_enabled }}"
+      when: ansible_os_family == "RedHat"  
+
+    - name: Allow all access to tcp port 80
+      community.general.ufw:
+        rule: allow
+        port: '80'
+        proto: tcp
+      when: ansible_os_family == "Debian"
+
+    - name: enable http service in firewall
+      ansible.posix.firewalld:
+        service: "{{ firewalld_service }}"
+        state: "{{ firewalld_state }}"
+        permanent: "{{ firewalld_permanent }}"
+        immediate: "{{ firewalld_immediate }}"
+      when: ansible_os_family == "RedHat"  
+ 
+
+    - name: create index.html
+      ansible.builtin.copy:
+        src: "{{ index_src }}"
+        dest: "{{ index_dest }}"
+

@@ -1,0 +1,9 @@
+---
+- name: add user
+  hosts: all
+  vars_files:
+    - vars/usrpass.yml
+  tasks:
+    - name: print value
+      debug:
+        var: usrpasswd

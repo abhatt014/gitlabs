@@ -1,0 +1,11 @@
+# print username
+---
+- name: print username
+  hosts: all
+  tasks: 
+    # - name: use debug to print a system info
+    #   debug:
+    #     msg: "Hostname: {{ansible_hostname}} , OS: {{ansible_distribution}} {{ansible_distribution_release}} {{ansible_distribution_version}}"
+    - name: create user john        
+      user: 
+        name: john

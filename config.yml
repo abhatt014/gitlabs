@@ -1,0 +1,5 @@
+---
+- name: use createconfig role
+  hosts: all
+  roles:
+    - createconfig

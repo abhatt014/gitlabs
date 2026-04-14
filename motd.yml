@@ -1,0 +1,12 @@
+# Task: Create dynamic motd file on manage node (/etc/motd) with below content
+
+---
+- name: create motd file
+  hosts: all
+  vars: 
+    admin_email: "admin@example.com"
+  tasks:
+    - name: create motd file
+      template:
+        src: templates/motd.j2
+        dest: /etc/motd        

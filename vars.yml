@@ -1,0 +1,15 @@
+---
+- name: demo on vars
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: install rpms
+      package:
+        name: "{{ item }}"
+        state: latest 
+      loop: 
+        - nano
+        - bc
+        - telnet 
+
+# for item in {1,2,3,4}

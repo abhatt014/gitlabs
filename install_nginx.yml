@@ -1,0 +1,6 @@
+---
+- name: install nginx on mn1 using role
+  hosts: mn1
+  roles:
+    - removehttpd
+    - geerlingguy.nginx
